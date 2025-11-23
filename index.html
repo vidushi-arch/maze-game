@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maze</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app" class="reduced-motion-off">
+    <header class="topbar">
+      <h1 id="game-title">Maze</h1>
+      <div class="controls-row">
+        <label for="difficulty" class="sr-only">Difficulty</label>
+        <select id="difficulty" aria-label="Select difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <button id="btn-restart" class="btn">Restart</button>
+        <button id="btn-hint" class="btn">Hint</button>
+        <button id="btn-undo" class="btn">Undo</button>
+        <button id="btn-sound" class="btn" aria-pressed="true">🔊</button>
+      </div>
+    </header>
+
+    <section class="game-layout" aria-labelledby="game-title">
+      <!-- left (start) -->
+      <aside class="start-area" id="start-area">
+        <div class="asset-label">Start</div>
+        <!-- placeholder cat SVG -->
+        <div id="start-svg" class="asset" role="img" aria-label="Start: cat">
+          <!-- Simple inline cat placeholder -->
+          <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(10,10)" stroke="currentColor" fill="none" stroke-width="2">
+              <circle cx="30" cy="30" r="12" />
+              <path d="M18 22 L6 10" />
+              <path d="M42 22 L54 10" />
+              <path d="M22 42 Q30 48 38 42" />
+            </g>
+          </svg>
+        </div>
+      </aside>
+
+      <!-- center (maze) -->
+      <div class="maze-area" id="maze-area">
+        <!-- reference visual (for dev) built from your supplied photo path -->
+        <img src="/mnt/data/maze_page.jpg" alt="Reference layout" class="ref-layout" aria-hidden="true" />
+        <div id="maze-wrap">
+          <!-- svg maze canvas -->
+          <svg id="maze-canvas" viewBox="0 0 600 600" role="application" aria-label="Maze canvas"></svg>
+        </div>
+        <div class="hud">
+          <div class="stat">Moves: <span id="move-count">0</span></div>
+          <div class="stat">Time: <span id="time-count">0.0</span>s</div>
+        </div>
+      </div>
+
+      <!-- right (end) -->
+      <aside class="end-area" id="end-area">
+        <div class="asset-label">End</div>
+        <div id="end-svg" class="asset" role="img" aria-label="End: yarn">
+          <!-- Simple yarn placeholder -->
+          <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">
+            <g transform="translate(10,10)" stroke="currentColor" fill="none" stroke-width="2">
+              <circle cx="30" cy="30" r="12" />
+              <path d="M18 18 Q24 30 36 24" />
+              <path d="M36 36 Q28 28 18 36" />
+            </g>
+          </svg>
+        </div>
+        <div class="end-controls">
+          <label for="sound-toggle" class="sr-only">Sound toggle</label>
+        </div>
+      </aside>
+    </section>
+
+    <section class="bottom-actions">
+      <button id="btn-start" class="btn primary">Start Game</button>
+      <button id="btn-home" class="btn">Home</button>
+      <div class="difficulty-note">Tip: drag to draw path or use arrow keys.</div>
+    </section>
+
+    <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+
+    <footer class="footer">
+      <small>Embeddable static app · Local storage leaderboard · Accessible · Respect prefers-reduced-motion</small>
+    </footer>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
